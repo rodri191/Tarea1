@@ -1,0 +1,1867 @@
+% ============================================================
+% GUÍA MAESTRA DE ADMINISTRACIÓN Y SCRIPTING EN LINUX
+% Documento LaTeX completo y funcional
+% Generado con asistencia de Claude (Anthropic)
+% ============================================================
+
+\documentclass[12pt, a4paper]{article}
+
+% --- PAQUETES NECESARIOS ---
+\usepackage[utf8]{inputenc}          % Codificación de caracteres UTF-8
+\usepackage[T1]{fontenc}             % Codificación de fuente
+% \usepackage[spanish]{babel}  % Requiere paquete babel-spanish
+\usepackage{geometry}                % Márgenes del documento
+\usepackage{listings}                % Bloques de código resaltado
+\usepackage{xcolor}                  % Colores personalizados
+\usepackage{booktabs}                % Tablas profesionales
+\usepackage{longtable}               % Tablas largas que abarcan páginas
+\usepackage{hyperref}                % Enlaces e hipervínculos
+\usepackage{fancyhdr}                % Encabezados y pies de página
+\usepackage{titlesec}                % Formato de títulos de sección
+\usepackage{graphicx}                % Inclusión de imágenes
+\usepackage{array}                   % Columnas de tabla personalizadas
+\usepackage{tabularx}                % Tablas con ancho ajustable
+\usepackage{enumitem}                % Listas personalizadas
+\usepackage{mdframed}                % Cuadros con bordes
+% \usepackage{lmodern}               % Fuente Latin Modern (no disponible en este sistema)
+
+% --- CONFIGURACIÓN DE MÁRGENES ---
+\geometry{
+    top=2.5cm,
+    bottom=2.5cm,
+    left=2.5cm,
+    right=2.5cm,
+    headheight=15pt
+}
+
+% --- DEFINICIÓN DE COLORES ---
+\definecolor{codeBackground}{RGB}{248, 248, 248}  % Fondo de bloques de código
+\definecolor{codeFrame}{RGB}{180, 180, 180}        % Borde de bloques de código
+\definecolor{keywordColor}{RGB}{0, 0, 180}         % Palabras clave (azul)
+\definecolor{commentColor}{RGB}{0, 128, 0}         % Comentarios (verde)
+\definecolor{stringColor}{RGB}{163, 21, 21}        % Cadenas (rojo oscuro)
+\definecolor{headerColor}{RGB}{30, 70, 140}        % Color de encabezados
+\definecolor{warningColor}{RGB}{200, 80, 0}        % Advertencias (naranja)
+
+% --- CONFIGURACIÓN DEL PAQUETE listings ---
+% Estilo para código Bash/Shell
+\lstdefinestyle{bash}{
+    language=bash,
+    backgroundcolor=\color{codeBackground},
+    frame=single,
+    rulecolor=\color{codeFrame},
+    basicstyle=\ttfamily\small,           % Fuente monoespaciada
+    keywordstyle=\color{keywordColor}\bfseries,
+    commentstyle=\color{commentColor}\itshape,
+    stringstyle=\color{stringColor},
+    numbers=left,                          % Numeración de líneas a la izquierda
+    numberstyle=\tiny\color{gray},
+    stepnumber=1,
+    numbersep=8pt,
+    showspaces=false,
+    showstringspaces=false,
+    breaklines=true,                       % Romper líneas largas
+    breakatwhitespace=false,
+    tabsize=4,
+    captionpos=b,                          % Título del código abajo
+    morekeywords={sudo, chmod, chown, grep, find, head,
+                  tail, sort, wc, top, ps, kill, mkdir,
+                  touch, cat, cp, mv, rm, ls, cd, pwd,
+                  man, help, echo, read, if, then, else,
+                  fi, for, do, done, while, exit, source}
+}
+
+% Estilo para código LaTeX o genérico
+\lstdefinestyle{generic}{
+    backgroundcolor=\color{codeBackground},
+    frame=single,
+    rulecolor=\color{codeFrame},
+    basicstyle=\ttfamily\small,
+    breaklines=true,
+    numbers=none
+}
+
+% Estilo por defecto
+\lstset{style=bash}
+
+% --- CONFIGURACIÓN DE ENCABEZADOS Y PIES ---
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textcolor{headerColor}{Guía Maestra de Administración y Scripting en Linux}}
+\fancyhead[R]{\small\thepage}
+\fancyfoot[C]{\small\textcolor{gray}{Manual Técnico -- Universidad}}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% --- CONFIGURACIÓN DE HYPERREF ---
+\hypersetup{
+    colorlinks=true,
+    linkcolor=headerColor,
+    urlcolor=blue,
+    citecolor=green,
+    pdftitle={Guía Maestra de Administración y Scripting en Linux},
+    pdfauthor={Estudiante con asistencia de Claude AI}
+}
+
+% --- FORMATO DE SECCIONES ---
+\titleformat{\section}
+  {\large\bfseries\color{headerColor}}
+  {\thesection}{1em}{}[\titlerule]
+
+\titleformat{\subsection}
+  {\normalsize\bfseries\color{headerColor!80}}
+  {\thesubsection}{1em}{}
+
+% --- ENTORNO PARA NOTAS/ADVERTENCIAS ---
+\newmdenv[
+  linecolor=warningColor,
+  linewidth=1.5pt,
+  backgroundcolor=warningColor!8,
+  innertopmargin=6pt,
+  innerbottommargin=6pt,
+  leftmargin=0pt,
+  rightmargin=0pt
+]{warningbox}
+
+\newmdenv[
+  linecolor=commentColor,
+  linewidth=1.5pt,
+  backgroundcolor=commentColor!8,
+  innertopmargin=6pt,
+  innerbottommargin=6pt
+]{tipbox}
+
+% ============================================================
+% INICIO DEL DOCUMENTO
+% ============================================================
+\begin{document}
+
+% ============================================================
+% PORTADA
+% ============================================================
+\begin{titlepage}
+    \centering
+    \vspace*{2cm}
+
+    {\Huge\bfseries\color{headerColor}
+        Guía Maestra de Administración\\[0.5em]
+        y Scripting en Linux
+    \par}
+
+    \vspace{1cm}
+    \rule{0.8\textwidth}{1.5pt}
+    \vspace{0.5cm}
+
+    {\large\textit{Manual Técnico Integral de Referencia y Aprendizaje}\par}
+
+    \vspace{2cm}
+
+    {\large
+    \begin{tabular}{rl}
+        \textbf{Asignatura:} & Administración de Sistemas Linux \\[0.4em]
+        \textbf{Tipo:}       & Manual Técnico Académico \\[0.4em]
+        \textbf{Fecha:}      & \today \\[0.4em]
+        \textbf{IA utilizada:} & Claude (Anthropic) \\
+    \end{tabular}
+    \par}
+
+    \vspace{2cm}
+
+    \begin{mdframed}[linecolor=headerColor, linewidth=1pt, backgroundcolor=headerColor!5]
+    \centering
+    \textit{``En Linux, todo es un archivo y todo se puede automatizar.''}\\
+    \small --- Filosofía Unix
+    \end{mdframed}
+
+    \vfill
+    {\small\color{gray} Documento generado en \LaTeX{} con asistencia de inteligencia artificial}
+\end{titlepage}
+
+% ============================================================
+% TABLA DE CONTENIDO
+% ============================================================
+\tableofcontents
+\newpage
+
+% ============================================================
+% INTRODUCCIÓN
+% ============================================================
+\section*{Introducción}
+\addcontentsline{toc}{section}{Introducción}
+
+Este manual técnico constituye una bitácora de aprendizaje y consulta rápida sobre la
+administración del sistema operativo Linux, el uso de la terminal y la automatización
+mediante Shell Scripting. Está organizado en cinco secciones principales que van desde
+los comandos más básicos hasta conceptos avanzados como tuberías, redireccionamientos
+y scripting en Bash.
+
+El documento ha sido elaborado siguiendo las mejores prácticas de documentación técnica
+y utiliza ejemplos funcionales y realistas en cada sección. Los bloques de código incluyen
+comentarios explicativos para facilitar la comprensión de cada instrucción.
+
+\begin{tipbox}
+\textbf{Cómo usar este manual:} Puedes navegar por la tabla de contenido para ir
+directamente a la sección que necesitas. Cada comando incluye descripción, sintaxis
+y al menos dos ejemplos prácticos comentados.
+\end{tipbox}
+
+\newpage
+
+% ============================================================
+% SECCIÓN I: COMANDOS BÁSICOS
+% ============================================================
+\section{Sección I: Comandos Básicos (Navegación y Archivos)}
+
+Los comandos básicos de Linux son la base de la administración del sistema. Permiten
+navegar por el sistema de archivos, crear, copiar, mover y eliminar archivos y directorios.
+Dominarlos es el primer paso para trabajar eficientemente en la terminal.
+
+% ------------------------------------------
+\subsection{Gestión de Directorios}
+
+La siguiente tabla resume los comandos de navegación y gestión de directorios:
+
+\begin{table}[h!]
+\centering
+\caption{Comandos de gestión de directorios}
+\begin{tabularx}{\textwidth}{|l|X|l|}
+\hline
+\textbf{Comando} & \textbf{Descripción} & \textbf{Sintaxis básica} \\
+\hline
+\texttt{ls} & Lista el contenido de un directorio & \texttt{ls [opciones] [ruta]} \\
+\hline
+\texttt{cd} & Cambia el directorio actual & \texttt{cd [ruta]} \\
+\hline
+\texttt{mkdir} & Crea uno o varios directorios nuevos & \texttt{mkdir [opciones] nombre} \\
+\hline
+\texttt{pwd} & Muestra la ruta absoluta del directorio actual & \texttt{pwd} \\
+\hline
+\end{tabularx}
+\end{table}
+
+% --- ls ---
+\subsubsection{Comando \texttt{ls} — Listar contenido}
+
+\textbf{Descripción:} El comando \texttt{ls} (list) muestra los archivos y directorios
+que existen dentro de un directorio especificado. Es uno de los comandos más utilizados
+en Linux para explorar el sistema de archivos.
+
+\begin{lstlisting}[style=bash, caption=Ejemplos del comando ls]
+# Ejemplo 1: Listar el contenido del directorio actual
+# La opcion -l muestra detalles: permisos, propietario, tamanio y fecha
+ls -l
+
+# Salida esperada (ejemplo):
+# total 32
+# drwxr-xr-x 2 usuario grupo 4096 ene 10 09:00 Documentos
+# -rw-r--r-- 1 usuario grupo  512 ene 10 09:00 notas.txt
+
+# Ejemplo 2: Listar TODOS los archivos, incluyendo ocultos (los que empiezan con .)
+# -a muestra archivos ocultos, -h muestra tamanios en formato legible (KB, MB)
+ls -lah /home/usuario
+
+# Ejemplo 3: Listar solo directorios dentro de /etc
+ls -ld /etc/*/
+
+# Ejemplo 4: Listar archivos ordenados por fecha de modificacion (mas nuevo primero)
+ls -lt
+\end{lstlisting}
+
+% --- cd ---
+\subsubsection{Comando \texttt{cd} — Cambiar directorio}
+
+\textbf{Descripción:} El comando \texttt{cd} (change directory) permite moverse entre
+directorios del sistema de archivos. Es fundamental para la navegación en la terminal.
+
+\begin{lstlisting}[style=bash, caption=Ejemplos del comando cd]
+# Ejemplo 1: Navegar a un directorio especifico usando ruta absoluta
+# La ruta absoluta empieza desde la raiz /
+cd /var/log
+
+# Ejemplo 2: Volver al directorio home del usuario actual
+# El simbolo ~ representa el directorio home
+cd ~
+# Equivalente a:
+cd /home/usuario
+
+# Ejemplo 3: Subir un nivel en la jerarquia de directorios
+# .. significa "directorio padre"
+cd ..
+
+# Ejemplo 4: Volver al directorio anterior (util para alternar entre dos rutas)
+cd -
+
+# Ejemplo 5: Navegar usando ruta relativa
+cd Documentos/Proyectos/Linux
+\end{lstlisting}
+
+% --- mkdir ---
+\subsubsection{Comando \texttt{mkdir} — Crear directorios}
+
+\textbf{Descripción:} El comando \texttt{mkdir} (make directory) crea uno o más
+directorios nuevos. Con la opción \texttt{-p} permite crear estructuras de directorios
+anidados en un solo comando.
+
+\begin{lstlisting}[style=bash, caption=Ejemplos del comando mkdir]
+# Ejemplo 1: Crear un directorio simple llamado 'proyectos'
+mkdir proyectos
+
+# Ejemplo 2: Crear una estructura de directorios anidados de una sola vez
+# Sin -p fallaria si los directorios padres no existen
+mkdir -p proyectos/linux/scripts/backups
+
+# Ejemplo 3: Crear multiples directorios al mismo tiempo
+mkdir directorio1 directorio2 directorio3
+
+# Ejemplo 4: Crear directorio con permisos especificos desde el inicio
+# 755 = propietario rwx, grupo r-x, otros r-x
+mkdir -m 755 directorio_publico
+\end{lstlisting}
+
+% --- pwd ---
+\subsubsection{Comando \texttt{pwd} — Directorio actual}
+
+\textbf{Descripción:} El comando \texttt{pwd} (print working directory) muestra la
+ruta absoluta completa del directorio en el que se encuentra actualmente el usuario.
+Es muy útil cuando se está navegando por rutas complejas.
+
+\begin{lstlisting}[style=bash, caption=Ejemplos del comando pwd]
+# Ejemplo 1: Mostrar el directorio actual
+pwd
+# Salida: /home/usuario/Documentos
+
+# Ejemplo 2: Usar pwd dentro de un script para registrar la ubicacion
+echo "El script se ejecuta desde: $(pwd)"
+# Salida: El script se ejecuta desde: /home/usuario/scripts
+
+# Ejemplo 3: Guardar la ruta actual en una variable para usarla despues
+RUTA_ACTUAL=$(pwd)
+echo "Ruta guardada: $RUTA_ACTUAL"
+\end{lstlisting}
+
+% ------------------------------------------
+\subsection{Manipulación de Archivos}
+
+\begin{table}[h!]
+\centering
+\caption{Comandos de manipulación de archivos}
+\begin{tabularx}{\textwidth}{|l|X|l|}
+\hline
+\textbf{Comando} & \textbf{Descripción} & \textbf{Sintaxis básica} \\
+\hline
+\texttt{cp} & Copia archivos o directorios & \texttt{cp [opciones] origen destino} \\
+\hline
+\texttt{mv} & Mueve o renombra archivos & \texttt{mv [opciones] origen destino} \\
+\hline
+\texttt{rm} & Elimina archivos o directorios & \texttt{rm [opciones] archivo} \\
+\hline
+\texttt{touch} & Crea archivos vacíos o actualiza fechas & \texttt{touch [opciones] archivo} \\
+\hline
+\texttt{cat} & Muestra, concatena o crea archivos de texto & \texttt{cat [opciones] archivo} \\
+\hline
+\end{tabularx}
+\end{table}
+
+% --- cp ---
+\subsubsection{Comando \texttt{cp} — Copiar archivos}
+
+\textbf{Descripción:} El comando \texttt{cp} (copy) copia archivos y directorios de
+una ubicación a otra. Con la opción \texttt{-r} puede copiar directorios completos
+de forma recursiva.
+
+\begin{lstlisting}[style=bash, caption=Ejemplos del comando cp]
+# Ejemplo 1: Copiar un archivo al directorio actual con otro nombre
+cp /etc/hosts /home/usuario/hosts_backup.txt
+
+# Ejemplo 2: Copiar un directorio completo con todo su contenido
+# -r = recursivo (necesario para directorios)
+# -v = verbose (muestra lo que esta copiando)
+cp -rv /home/usuario/proyectos /backup/proyectos_backup
+
+# Ejemplo 3: Copiar multiples archivos a un directorio destino
+cp archivo1.txt archivo2.txt archivo3.txt /home/usuario/destino/
+
+# Ejemplo 4: Copiar preservando todos los atributos originales (permisos, fechas)
+cp -a /etc/nginx /backup/nginx_config
+\end{lstlisting}
+
+% --- mv ---
+\subsubsection{Comando \texttt{mv} — Mover o renombrar}
+
+\textbf{Descripción:} El comando \texttt{mv} (move) mueve archivos de un lugar a otro,
+o los renombra si el origen y destino están en el mismo directorio. A diferencia de
+\texttt{cp}, el archivo original desaparece de su ubicación original.
+
+\begin{lstlisting}[style=bash, caption=Ejemplos del comando mv]
+# Ejemplo 1: Renombrar un archivo (origen y destino en el mismo directorio)
+mv notas_viejo.txt notas_nuevo.txt
+
+# Ejemplo 2: Mover un archivo a otro directorio
+mv informe.pdf /home/usuario/Documentos/Informes/
+
+# Ejemplo 3: Mover multiples archivos a un directorio
+mv *.txt /home/usuario/textos/
+
+# Ejemplo 4: Mover un directorio completo
+mv /home/usuario/temp /home/usuario/archivos/temporal
+\end{lstlisting}
+
+% --- rm ---
+\subsubsection{Comando \texttt{rm} — Eliminar archivos}
+
+\textbf{Descripción:} El comando \texttt{rm} (remove) elimina archivos y directorios.
+\textbf{Atención:} En Linux no existe una papelera de reciclaje desde la terminal, por
+lo que los archivos eliminados con \texttt{rm} no pueden recuperarse fácilmente.
+
+\begin{warningbox}
+\textbf{ADVERTENCIA:} El comando \texttt{rm -rf} elimina de forma recursiva y forzada
+sin confirmación. Nunca ejecutes \texttt{rm -rf /} ya que eliminaría todo el sistema.
+\end{warningbox}
+
+\begin{lstlisting}[style=bash, caption=Ejemplos del comando rm]
+# Ejemplo 1: Eliminar un archivo simple
+rm archivo_temporal.txt
+
+# Ejemplo 2: Eliminar un directorio y todo su contenido
+# -r = recursivo, -v = verbose (muestra que se elimina)
+rm -rv /home/usuario/carpeta_vieja/
+
+# Ejemplo 3: Eliminar multiples archivos con confirmacion por cada uno
+# -i = interactivo (pregunta antes de eliminar cada archivo)
+rm -i *.log
+
+# Ejemplo 4: Eliminar archivos que coinciden con un patron
+rm -v /tmp/*.tmp
+\end{lstlisting}
+
+% --- touch ---
+\subsubsection{Comando \texttt{touch} — Crear archivos vacíos}
+
+\textbf{Descripción:} El comando \texttt{touch} tiene dos usos principales: crear
+archivos vacíos nuevos, o actualizar la marca de tiempo (timestamp) de un archivo
+existente. Es muy usado en scripts para crear archivos de log o marcadores.
+
+\begin{lstlisting}[style=bash, caption=Ejemplos del comando touch]
+# Ejemplo 1: Crear un archivo vacio (util para crear archivos de log)
+touch registro.log
+
+# Ejemplo 2: Crear multiples archivos vacios de una sola vez
+touch archivo1.txt archivo2.txt archivo3.txt
+
+# Ejemplo 3: Actualizar la fecha de modificacion de un archivo existente
+# sin cambiar su contenido
+touch -m documento_existente.txt
+
+# Ejemplo 4: Crear archivos con fecha especifica (formato YYYYMMDDHHMMSS)
+touch -t 202401150900 archivo_con_fecha.txt
+\end{lstlisting}
+
+% --- cat ---
+\subsubsection{Comando \texttt{cat} — Mostrar y concatenar archivos}
+
+\textbf{Descripción:} El comando \texttt{cat} (concatenate) muestra el contenido de
+uno o más archivos en la terminal. También puede utilizarse para crear archivos de
+texto simples, concatenar varios archivos en uno, o redirigir contenido.
+
+\begin{lstlisting}[style=bash, caption=Ejemplos del comando cat]
+# Ejemplo 1: Mostrar el contenido de un archivo de texto
+cat /etc/hosts
+
+# Ejemplo 2: Mostrar el contenido con numeracion de lineas
+# -n = numera todas las lineas
+cat -n /etc/passwd
+
+# Ejemplo 3: Concatenar dos archivos y mostrar en pantalla
+cat archivo1.txt archivo2.txt
+
+# Ejemplo 4: Crear un archivo de texto con contenido usando heredoc
+# El texto entre EOF y EOF se escribe en el archivo
+cat > mi_archivo.txt << EOF
+Esta es la primera linea
+Esta es la segunda linea
+EOF
+
+# Ejemplo 5: Concatenar multiples archivos en uno nuevo
+cat parte1.txt parte2.txt parte3.txt > documento_completo.txt
+\end{lstlisting}
+
+% ------------------------------------------
+\subsection{Ayuda y Manuales}
+
+\begin{table}[h!]
+\centering
+\caption{Comandos de ayuda del sistema}
+\begin{tabularx}{\textwidth}{|l|X|l|}
+\hline
+\textbf{Comando} & \textbf{Descripción} & \textbf{Sintaxis básica} \\
+\hline
+\texttt{man} & Muestra el manual completo de un comando & \texttt{man [sección] comando} \\
+\hline
+\texttt{help} & Muestra ayuda de comandos internos de Bash & \texttt{help [comando]} \\
+\hline
+\texttt{-{}-help} & Muestra ayuda rápida de la mayoría de comandos & \texttt{comando -{}-help} \\
+\hline
+\texttt{whatis} & Muestra descripción breve de un comando & \texttt{whatis comando} \\
+\hline
+\end{tabularx}
+\end{table}
+
+\subsubsection{Comando \texttt{man} — Manual del sistema}
+
+\textbf{Descripción:} El comando \texttt{man} (manual) abre el manual completo de
+cualquier comando del sistema. Los manuales están organizados en secciones numeradas
+(1=comandos de usuario, 2=llamadas al sistema, etc.).
+
+\begin{lstlisting}[style=bash, caption=Ejemplos del comando man]
+# Ejemplo 1: Ver el manual completo del comando ls
+# Usar flechas para navegar, q para salir
+man ls
+
+# Ejemplo 2: Ver el manual de la llamada al sistema 'open' (seccion 2)
+man 2 open
+
+# Ejemplo 3: Buscar en todos los manuales por una palabra clave
+# -k = busca en los titulos y descripciones cortas
+man -k "list directory"
+
+# Ejemplo 4: Ver manual en formato texto plano (util para guardar o buscar)
+man ls | cat
+\end{lstlisting}
+
+\subsubsection{Comando \texttt{help} — Ayuda de Bash}
+
+\textbf{Descripción:} El comando \texttt{help} muestra información de ayuda sobre
+los comandos internos (builtins) del intérprete de comandos Bash. Para comandos
+externos, se usa \texttt{--help}.
+
+\begin{lstlisting}[style=bash, caption=Ejemplos del comando help]
+# Ejemplo 1: Ver lista de todos los comandos internos de Bash
+help
+
+# Ejemplo 2: Ver ayuda especifica del comando interno 'cd'
+help cd
+
+# Ejemplo 3: Obtener ayuda rapida de un comando externo (no builtin)
+ls --help
+grep --help
+
+# Ejemplo 4: Descripcion corta de un comando
+whatis grep
+# Salida: grep (1) - print lines that match patterns
+\end{lstlisting}
+
+\newpage
+
+% ============================================================
+% SECCIÓN II: COMANDOS AVANZADOS
+% ============================================================
+\section{Sección II: Comandos Avanzados (Sistema y Filtros)}
+
+Los comandos avanzados permiten gestionar permisos, buscar y filtrar información,
+y controlar los procesos del sistema. Son esenciales para la administración profesional
+de servidores y sistemas Linux.
+
+% ------------------------------------------
+\subsection{Permisos y Propietarios}
+
+En Linux, cada archivo y directorio tiene permisos asignados para tres tipos de
+entidades: el \textbf{propietario (user)}, el \textbf{grupo (group)} y los
+\textbf{otros (others)}. Los permisos son: lectura (\texttt{r}=4), escritura (\texttt{w}=2)
+y ejecución (\texttt{x}=1).
+
+\begin{table}[h!]
+\centering
+\caption{Comandos de permisos y propietarios}
+\begin{tabularx}{\textwidth}{|l|X|l|}
+\hline
+\textbf{Comando} & \textbf{Descripción} & \textbf{Sintaxis básica} \\
+\hline
+\texttt{chmod} & Cambia los permisos de un archivo & \texttt{chmod [modo] archivo} \\
+\hline
+\texttt{chown} & Cambia el propietario y/o grupo & \texttt{chown usuario:grupo archivo} \\
+\hline
+\end{tabularx}
+\end{table}
+
+\subsubsection{Comando \texttt{chmod} — Cambiar permisos}
+
+\textbf{Descripción:} El comando \texttt{chmod} (change mode) modifica los permisos
+de acceso de archivos y directorios. Puede usarse con notación octal (números) o
+simbólica (letras).
+
+\begin{lstlisting}[style=bash, caption=Ejemplos del comando chmod]
+# Ejemplo 1: Dar permisos de ejecucion al propietario de un script
+# u = usuario/propietario, +x = agregar permiso de ejecucion
+chmod u+x mi_script.sh
+
+# Ejemplo 2: Establecer permisos con notacion octal
+# 755 = propietario: rwx (7), grupo: r-x (5), otros: r-x (5)
+chmod 755 script_publico.sh
+
+# Ejemplo 3: Quitar permiso de escritura a grupo y otros
+# go-w = grupo y otros, -w = quitar escritura
+chmod go-w archivo_importante.txt
+
+# Ejemplo 4: Cambiar permisos de forma recursiva en un directorio
+# -R = recursivo (aplica a todos los archivos dentro)
+chmod -R 644 /var/www/html/
+
+# Ejemplo 5: Dar todos los permisos al propietario, lectura a todos
+chmod 744 herramienta.sh
+# Equivalente simbolico:
+chmod u=rwx,go=r herramienta.sh
+\end{lstlisting}
+
+\subsubsection{Comando \texttt{chown} — Cambiar propietario}
+
+\textbf{Descripción:} El comando \texttt{chown} (change owner) cambia el propietario
+y/o el grupo de un archivo o directorio. Generalmente requiere privilegios de
+superusuario (\texttt{sudo}).
+
+\begin{lstlisting}[style=bash, caption=Ejemplos del comando chown]
+# Ejemplo 1: Cambiar el propietario de un archivo
+# www-data es el usuario del servidor web Apache/Nginx
+sudo chown www-data /var/www/index.html
+
+# Ejemplo 2: Cambiar propietario Y grupo al mismo tiempo
+# formato: usuario:grupo
+sudo chown juan:desarrolladores proyecto.py
+
+# Ejemplo 3: Cambiar propietario de forma recursiva
+# -R = aplica el cambio a todos los archivos dentro del directorio
+sudo chown -R juan:juan /home/juan/
+
+# Ejemplo 4: Cambiar solo el grupo (sin cambiar propietario)
+sudo chown :webteam /var/www/html/
+# Equivalente con chgrp:
+sudo chgrp webteam /var/www/html/
+\end{lstlisting}
+
+% ------------------------------------------
+\subsection{Filtros y Tuberías}
+
+Los comandos de filtro son herramientas poderosas que procesan texto. Se combinan
+con tuberías (\texttt{|}) para crear flujos de procesamiento de datos complejos.
+
+\begin{table}[h!]
+\centering
+\caption{Comandos de filtros y búsqueda}
+\begin{tabularx}{\textwidth}{|l|X|l|}
+\hline
+\textbf{Comando} & \textbf{Descripción} & \textbf{Sintaxis básica} \\
+\hline
+\texttt{grep} & Busca patrones de texto en archivos & \texttt{grep [opciones] patrón archivo} \\
+\hline
+\texttt{find} & Busca archivos y directorios en el sistema & \texttt{find [ruta] [criterios]} \\
+\hline
+\texttt{head} & Muestra las primeras N líneas de un archivo & \texttt{head [-n N] archivo} \\
+\hline
+\texttt{tail} & Muestra las últimas N líneas de un archivo & \texttt{tail [-n N] archivo} \\
+\hline
+\texttt{sort} & Ordena líneas de texto & \texttt{sort [opciones] archivo} \\
+\hline
+\texttt{wc} & Cuenta palabras, líneas y caracteres & \texttt{wc [opciones] archivo} \\
+\hline
+\end{tabularx}
+\end{table}
+
+\subsubsection{Comando \texttt{grep} — Buscar patrones de texto}
+
+\textbf{Descripción:} El comando \texttt{grep} (global regular expression print)
+busca líneas que coincidan con un patrón dentro de archivos. Admite expresiones
+regulares para búsquedas avanzadas.
+
+\begin{lstlisting}[style=bash, caption=Ejemplos del comando grep]
+# Ejemplo 1: Buscar la palabra 'error' en un archivo de log
+# -i = insensible a mayusculas/minusculas
+grep -i "error" /var/log/syslog
+
+# Ejemplo 2: Buscar un usuario en el archivo de contrasenas
+grep "^juan" /etc/passwd
+
+# Ejemplo 3: Buscar recursivamente en todos los archivos de un directorio
+# -r = recursivo, -n = muestra numero de linea, -l = solo nombres de archivo
+grep -rn "TODO" /home/usuario/proyectos/
+
+# Ejemplo 4: Mostrar lineas que NO contienen el patron
+# -v = invertir la busqueda (excluir)
+grep -v "DEBUG" /var/log/aplicacion.log
+
+# Ejemplo 5: Contar cuantas veces aparece un patron
+grep -c "conexion exitosa" /var/log/auth.log
+\end{lstlisting}
+
+\subsubsection{Comando \texttt{find} — Buscar archivos}
+
+\textbf{Descripción:} El comando \texttt{find} busca archivos y directorios en
+el sistema de archivos según diferentes criterios: nombre, tipo, tamaño, fecha
+de modificación, permisos, etc.
+
+\begin{lstlisting}[style=bash, caption=Ejemplos del comando find]
+# Ejemplo 1: Buscar archivos por nombre (con comodin)
+find /home/usuario -name "*.pdf"
+
+# Ejemplo 2: Buscar archivos modificados en los ultimos 7 dias
+# -mtime -7 = modificados hace menos de 7 dias
+find /var/log -mtime -7 -type f
+
+# Ejemplo 3: Buscar archivos mayores a 100 MB
+# -size +100M = mayores a 100 megabytes
+find / -size +100M -type f 2>/dev/null
+
+# Ejemplo 4: Buscar y ejecutar un comando sobre los resultados
+# {} se reemplaza por cada archivo encontrado
+find /tmp -name "*.tmp" -exec rm -v {} \;
+
+# Ejemplo 5: Buscar archivos con permisos especificos
+find /home -perm 777 -type f
+\end{lstlisting}
+
+\subsubsection{Comandos \texttt{head} y \texttt{tail} — Primeras y últimas líneas}
+
+\textbf{Descripción:} \texttt{head} muestra las primeras N líneas (por defecto 10)
+y \texttt{tail} muestra las últimas N líneas de un archivo. Son muy útiles para
+revisar logs sin abrir el archivo completo.
+
+\begin{lstlisting}[style=bash, caption=Ejemplos de head y tail]
+# Ejemplo 1: Ver las primeras 20 lineas de un archivo de log
+head -n 20 /var/log/syslog
+
+# Ejemplo 2: Ver las ultimas 50 lineas de un log
+tail -n 50 /var/log/auth.log
+
+# Ejemplo 3: Monitorear un log en tiempo real (muy util para debugging)
+# -f = follow (sigue el archivo a medida que crece)
+tail -f /var/log/nginx/access.log
+
+# Ejemplo 4: Mostrar desde la linea 10 en adelante (saltarse encabezado)
+# tail +10 muestra todo EXCEPTO las primeras 9 lineas
+tail -n +10 datos.csv
+
+# Ejemplo 5: Combinar con pipe para ver partes especificas
+# Ver lineas 50 a 60 de un archivo
+head -n 60 /var/log/syslog | tail -n 10
+\end{lstlisting}
+
+\subsubsection{Comando \texttt{sort} — Ordenar líneas}
+
+\textbf{Descripción:} El comando \texttt{sort} ordena las líneas de un archivo o
+de la entrada estándar. Puede ordenar alfabéticamente, numéricamente, en orden
+inverso, y eliminar duplicados.
+
+\begin{lstlisting}[style=bash, caption=Ejemplos del comando sort]
+# Ejemplo 1: Ordenar un archivo de texto alfabeticamente
+sort lista_nombres.txt
+
+# Ejemplo 2: Ordenar numericamente (importante para numeros grandes)
+# Sin -n, "10" apareceria antes que "2" por ser ordenamiento de texto
+sort -n numeros.txt
+
+# Ejemplo 3: Ordenar en orden inverso (de mayor a menor, Z a A)
+sort -r lista.txt
+
+# Ejemplo 4: Eliminar lineas duplicadas y ordenar
+# -u = unique (elimina duplicados)
+sort -u /etc/group
+
+# Ejemplo 5: Ordenar por una columna especifica
+# -k2 = ordenar por la segunda columna, -t: = separador es ':'
+sort -t: -k3 -n /etc/passwd
+\end{lstlisting}
+
+\subsubsection{Comando \texttt{wc} — Contar palabras, líneas y caracteres}
+
+\textbf{Descripción:} El comando \texttt{wc} (word count) cuenta líneas, palabras
+y caracteres en archivos o en la entrada estándar. Es muy útil en combinación
+con tuberías para estadísticas rápidas.
+
+\begin{lstlisting}[style=bash, caption=Ejemplos del comando wc]
+# Ejemplo 1: Contar lineas, palabras y caracteres de un archivo
+wc /etc/passwd
+# Salida: 42 67 2345 /etc/passwd (lineas palabras caracteres)
+
+# Ejemplo 2: Contar solo lineas
+# -l = solo lineas
+wc -l /etc/passwd
+
+# Ejemplo 3: Contar cuantos archivos hay en un directorio
+ls /etc/ | wc -l
+
+# Ejemplo 4: Contar solo palabras
+wc -w documento.txt
+
+# Ejemplo 5: Contar caracteres (bytes)
+wc -c archivo.bin
+\end{lstlisting}
+
+% ------------------------------------------
+\subsection{Procesos y Red}
+
+\begin{table}[h!]
+\centering
+\caption{Comandos de gestión de procesos}
+\begin{tabularx}{\textwidth}{|l|X|l|}
+\hline
+\textbf{Comando} & \textbf{Descripción} & \textbf{Sintaxis básica} \\
+\hline
+\texttt{top} & Monitor interactivo de procesos en tiempo real & \texttt{top} \\
+\hline
+\texttt{ps} & Muestra una instantánea de los procesos activos & \texttt{ps [opciones]} \\
+\hline
+\texttt{kill} & Envía señales a procesos (generalmente para terminarlos) & \texttt{kill [señal] PID} \\
+\hline
+\end{tabularx}
+\end{table}
+
+\subsubsection{Comando \texttt{top} — Monitor de procesos interactivo}
+
+\textbf{Descripción:} El comando \texttt{top} muestra en tiempo real los procesos
+que se están ejecutando en el sistema, con información sobre uso de CPU, memoria
+y más. Es el equivalente al Administrador de Tareas de Windows.
+
+\begin{lstlisting}[style=bash, caption=Ejemplos del comando top]
+# Ejemplo 1: Iniciar top en modo interactivo
+# Teclas utiles dentro de top:
+# q = salir, k = matar proceso, M = ordenar por memoria, P = por CPU
+top
+
+# Ejemplo 2: top en modo por lotes (para guardar en archivo)
+# -b = batch mode, -n 1 = solo una iteracion
+top -b -n 1 > estado_sistema.txt
+
+# Ejemplo 3: Monitorear solo los procesos de un usuario especifico
+top -u usuario
+
+# Ejemplo 4: Actualizar cada 2 segundos (por defecto son 3)
+top -d 2
+\end{lstlisting}
+
+\subsubsection{Comando \texttt{ps} — Instantánea de procesos}
+
+\textbf{Descripción:} El comando \texttt{ps} (process status) muestra los procesos
+activos en el momento de la ejecución. A diferencia de \texttt{top}, no se actualiza
+automáticamente.
+
+\begin{lstlisting}[style=bash, caption=Ejemplos del comando ps]
+# Ejemplo 1: Mostrar todos los procesos del sistema (formato BSD)
+# aux = todos los procesos, con usuario, CPU y memoria
+ps aux
+
+# Ejemplo 2: Buscar un proceso especifico por nombre
+# Combina ps con grep para filtrar
+ps aux | grep nginx
+
+# Ejemplo 3: Mostrar arbol de procesos (quien lanzo a quien)
+# --forest muestra jerarquia padre-hijo
+ps axjf
+
+# Ejemplo 4: Ver procesos del usuario actual
+ps -u $USER
+
+# Ejemplo 5: Ver solo el PID de un proceso por su nombre
+pgrep nginx
+\end{lstlisting}
+
+\subsubsection{Comando \texttt{kill} — Terminar procesos}
+
+\textbf{Descripción:} El comando \texttt{kill} envía señales a los procesos.
+La señal más común es \texttt{SIGKILL} (-9) que termina el proceso forzosamente,
+y \texttt{SIGTERM} (-15) que le pide al proceso que termine de forma elegante.
+
+\begin{lstlisting}[style=bash, caption=Ejemplos del comando kill]
+# Ejemplo 1: Terminar un proceso de forma elegante (SIGTERM = 15)
+# Primero encontrar el PID con ps aux | grep nombre
+kill 1234
+
+# Ejemplo 2: Forzar la terminacion de un proceso que no responde (SIGKILL = 9)
+# -9 no puede ser ignorada por el proceso
+kill -9 1234
+
+# Ejemplo 3: Matar todos los procesos con un nombre especifico
+# killall envia la senal a todos los procesos con ese nombre
+killall firefox
+
+# Ejemplo 4: Matar por nombre con pkill (mas flexible que killall)
+pkill -f "python script.py"
+
+# Ejemplo 5: Listar todas las senales disponibles
+kill -l
+\end{lstlisting}
+
+\newpage
+
+% ============================================================
+% SECCIÓN III: SHELL SCRIPTING
+% ============================================================
+\section{Sección III: Programación Shell (Bash Scripting)}
+
+El Shell Scripting es la capacidad de escribir programas usando el intérprete de
+comandos (Shell). Los scripts de Bash permiten automatizar tareas repetitivas,
+crear instaladores, sistemas de backup y mucho más.
+
+% ------------------------------------------
+\subsection{Estructura Básica de un Script}
+
+\subsubsection{El Shebang \texttt{\#!/bin/bash}}
+
+La primera línea de cualquier script Bash debe ser el \textbf{shebang} (también
+llamado hashbang). Esta línea especifica qué intérprete debe ejecutar el script.
+
+\begin{lstlisting}[style=bash, caption=Shebang y estructura básica]
+#!/bin/bash
+# Esta linea le dice al sistema operativo que use /bin/bash como interprete
+# El simbolo # es comentario en Bash (excepto en la primera linea con !)
+
+# Siempre es buena practica incluir una descripcion al inicio:
+# Nombre: mi_primer_script.sh
+# Descripcion: Ejemplo de script basico
+# Autor: Juan Perez
+# Fecha: 2024-01-15
+
+# Para ejecutar un script:
+# 1. Darle permisos de ejecucion: chmod +x mi_script.sh
+# 2. Ejecutarlo: ./mi_script.sh
+#    o con bash directamente: bash mi_script.sh
+
+echo "Hola desde Bash!"
+\end{lstlisting}
+
+% ------------------------------------------
+\subsection{Variables}
+
+\subsubsection{Declaración y uso de variables}
+
+En Bash, las variables se declaran sin espacios alrededor del \texttt{=}, y se
+accede a su valor con el prefijo \texttt{\$}.
+
+\begin{lstlisting}[style=bash, caption=Uso de variables en Bash]
+#!/bin/bash
+# === VARIABLES EN BASH ===
+
+# Declarar variables (sin espacios alrededor del =)
+NOMBRE="Juan Perez"
+EDAD=25
+SISTEMA="Linux"
+
+# Acceder al valor de una variable con $
+echo "Nombre: $NOMBRE"
+echo "Edad: $EDAD anos"
+
+# Variables de solo lectura (constantes)
+readonly VERSION="1.0.0"
+
+# Variables de entorno importantes del sistema
+echo "Usuario actual: $USER"
+echo "Directorio home: $HOME"
+echo "Directorio actual: $PWD"
+echo "Ruta de busqueda: $PATH"
+
+# Sustitucion de comandos: guardar la salida de un comando en variable
+FECHA_HOY=$(date +%Y-%m-%d)
+USUARIO_ACTUAL=$(whoami)
+echo "Hoy es: $FECHA_HOY"
+echo "Ejecutando como: $USUARIO_ACTUAL"
+
+# Operaciones aritmeticas
+NUMERO_A=10
+NUMERO_B=5
+SUMA=$((NUMERO_A + NUMERO_B))    # Suma
+RESTA=$((NUMERO_A - NUMERO_B))   # Resta
+PRODUCTO=$((NUMERO_A * NUMERO_B)) # Multiplicacion
+echo "Suma: $SUMA, Resta: $RESTA, Producto: $PRODUCTO"
+\end{lstlisting}
+
+% ------------------------------------------
+\subsection{Paso de Argumentos}
+
+\begin{lstlisting}[style=bash, caption=Argumentos en scripts Bash]
+#!/bin/bash
+# === ARGUMENTOS DEL SCRIPT ===
+# Cuando ejecutas: ./script.sh arg1 arg2 arg3
+
+# Variables especiales de argumentos:
+# $0 = nombre del script
+# $1 = primer argumento
+# $2 = segundo argumento
+# $# = numero total de argumentos
+# $@ = todos los argumentos como lista separada
+# $* = todos los argumentos como una cadena
+
+echo "Script: $0"
+echo "Primer argumento: $1"
+echo "Segundo argumento: $2"
+echo "Total de argumentos: $#"
+echo "Todos los argumentos: $@"
+
+# Verificar que se pasaron argumentos
+if [ $# -eq 0 ]; then
+    echo "ERROR: No se proporcionaron argumentos"
+    echo "Uso: $0 <nombre> <edad>"
+    exit 1  # Salir con codigo de error
+fi
+
+# Ejemplo de uso:
+# ./script.sh Juan 25
+# Salida: Script: ./script.sh, Primer argumento: Juan...
+\end{lstlisting}
+
+% ------------------------------------------
+\subsection{Estructuras de Control}
+
+\subsubsection{Condicional \texttt{if-else}}
+
+\begin{lstlisting}[style=bash, caption=Estructura if-else en Bash]
+#!/bin/bash
+# === ESTRUCTURA IF - ELIF - ELSE ===
+
+NUMERO=15
+
+# Comparacion numerica:
+# -eq = igual a (equal)
+# -ne = no igual (not equal)
+# -lt = menor que (less than)
+# -le = menor o igual (less or equal)
+# -gt = mayor que (greater than)
+# -ge = mayor o igual (greater or equal)
+
+if [ $NUMERO -gt 20 ]; then
+    echo "$NUMERO es mayor que 20"
+elif [ $NUMERO -gt 10 ]; then
+    echo "$NUMERO esta entre 10 y 20"
+else
+    echo "$NUMERO es 10 o menor"
+fi
+
+# Comparacion de cadenas de texto:
+NOMBRE="admin"
+if [ "$NOMBRE" = "admin" ]; then
+    echo "Bienvenido, administrador"
+elif [ "$NOMBRE" = "root" ]; then
+    echo "Acceso root detectado"
+else
+    echo "Usuario normal: $NOMBRE"
+fi
+
+# Verificar si un archivo existe:
+ARCHIVO="/etc/hosts"
+if [ -f "$ARCHIVO" ]; then
+    echo "El archivo $ARCHIVO existe"
+elif [ -d "$ARCHIVO" ]; then
+    echo "$ARCHIVO es un directorio"
+else
+    echo "$ARCHIVO no existe"
+fi
+
+# Operadores logicos:
+EDAD=22
+if [ $EDAD -ge 18 ] && [ $EDAD -le 65 ]; then
+    echo "Edad en rango laboral activo"
+fi
+\end{lstlisting}
+
+\subsubsection{Bucle \texttt{for}}
+
+\begin{lstlisting}[style=bash, caption=Bucle for en Bash]
+#!/bin/bash
+# === BUCLE FOR ===
+
+# Ejemplo 1: Iterar sobre una lista de valores
+echo "=== Lista de frutas ==="
+for FRUTA in manzana naranja platano uva pera; do
+    echo "Fruta: $FRUTA"
+done
+
+# Ejemplo 2: Iterar sobre un rango de numeros
+echo "=== Conteo del 1 al 5 ==="
+for NUMERO in {1..5}; do
+    echo "Numero: $NUMERO"
+done
+
+# Ejemplo 3: Iterar sobre archivos de un directorio
+echo "=== Archivos .txt en el directorio actual ==="
+for ARCHIVO in *.txt; do
+    if [ -f "$ARCHIVO" ]; then
+        echo "Procesando: $ARCHIVO ($(wc -l < $ARCHIVO) lineas)"
+    fi
+done
+
+# Ejemplo 4: Bucle for estilo C (inicio; condicion; incremento)
+echo "=== Potencias de 2 ==="
+for ((i=1; i<=8; i++)); do
+    echo "2^$i = $((2**i))"
+done
+
+# Ejemplo 5: Iterar sobre argumentos del script
+for ARG in "$@"; do
+    echo "Argumento recibido: $ARG"
+done
+\end{lstlisting}
+
+\subsubsection{Bucle \texttt{while}}
+
+\begin{lstlisting}[style=bash, caption=Bucle while en Bash]
+#!/bin/bash
+# === BUCLE WHILE ===
+
+# Ejemplo 1: Contar hasta 5
+CONTADOR=1
+echo "=== Contador ==="
+while [ $CONTADOR -le 5 ]; do
+    echo "Iteracion: $CONTADOR"
+    CONTADOR=$((CONTADOR + 1))  # Incrementar contador
+done
+
+# Ejemplo 2: Leer un archivo linea por linea
+echo "=== Leer archivo linea por linea ==="
+while IFS= read -r LINEA; do
+    echo "Linea: $LINEA"
+done < /etc/hosts
+
+# Ejemplo 3: Menu interactivo que se repite hasta elegir salir
+OPCION=""
+while [ "$OPCION" != "4" ]; do
+    echo "=== MENU PRINCIPAL ==="
+    echo "1) Ver fecha"
+    echo "2) Ver usuarios"
+    echo "3) Ver espacio en disco"
+    echo "4) Salir"
+    read -p "Elige una opcion: " OPCION
+
+    case $OPCION in
+        1) date ;;
+        2) who ;;
+        3) df -h ;;
+        4) echo "Saliendo..." ;;
+        *) echo "Opcion invalida" ;;
+    esac
+done
+\end{lstlisting}
+
+% ------------------------------------------
+\subsection{Script Funcional Completo: Sistema de Backup Automatizado}
+
+El siguiente script es un sistema de backup completo y funcional que demuestra
+el uso de todos los conceptos anteriores.
+
+\begin{lstlisting}[style=bash, caption=Script completo de backup automatizado]
+#!/bin/bash
+# ================================================================
+# SCRIPT: backup_automatizado.sh
+# DESCRIPCION: Sistema de backup automatizado con rotacion de copias
+# USO: ./backup_automatizado.sh [directorio_origen] [directorio_destino]
+# EJEMPLO: ./backup_automatizado.sh /home/usuario /backup
+# ================================================================
+
+# --- CONFIGURACION DE COLORES PARA LA SALIDA ---
+# Estos codigos ANSI colorean el texto en la terminal
+COLOR_VERDE="\033[0;32m"
+COLOR_ROJO="\033[0;31m"
+COLOR_AMARILLO="\033[0;33m"
+COLOR_RESET="\033[0m"     # Restaura el color por defecto
+
+# --- FUNCION: Imprimir mensajes con formato ---
+imprimir_ok() {
+    echo -e "${COLOR_VERDE}[OK]${COLOR_RESET} $1"
+}
+
+imprimir_error() {
+    echo -e "${COLOR_ROJO}[ERROR]${COLOR_RESET} $1"
+}
+
+imprimir_info() {
+    echo -e "${COLOR_AMARILLO}[INFO]${COLOR_RESET} $1"
+}
+
+# --- CONFIGURACION DE VARIABLES ---
+# Si se pasan argumentos, usarlos; si no, usar valores por defecto
+DIRECTORIO_ORIGEN="${1:-/home/$USER}"
+DIRECTORIO_DESTINO="${2:-/tmp/backups}"
+FECHA=$(date +%Y-%m-%d_%H-%M-%S)  # Formato: 2024-01-15_09-30-00
+NOMBRE_BACKUP="backup_${FECHA}.tar.gz"
+ARCHIVO_LOG="/tmp/backup.log"
+MAX_BACKUPS=5  # Numero maximo de backups a conservar
+
+# --- INICIO DEL SCRIPT ---
+echo "========================================"
+echo "  SISTEMA DE BACKUP AUTOMATIZADO v1.0  "
+echo "========================================"
+echo ""
+
+# Registrar inicio en el log
+echo "[$(date)] INICIO DEL BACKUP" >> "$ARCHIVO_LOG"
+
+# --- VALIDACION DE ARGUMENTOS Y PERMISOS ---
+imprimir_info "Verificando directorio origen: $DIRECTORIO_ORIGEN"
+
+# Verificar que el directorio origen existe
+if [ ! -d "$DIRECTORIO_ORIGEN" ]; then
+    imprimir_error "El directorio origen no existe: $DIRECTORIO_ORIGEN"
+    echo "[$(date)] ERROR: Directorio origen no existe" >> "$ARCHIVO_LOG"
+    exit 1  # Salir con codigo 1 indica error
+fi
+
+# Verificar que tenemos permisos de lectura en el origen
+if [ ! -r "$DIRECTORIO_ORIGEN" ]; then
+    imprimir_error "Sin permisos de lectura en: $DIRECTORIO_ORIGEN"
+    exit 1
+fi
+
+imprimir_ok "Directorio origen verificado"
+
+# --- CREAR DIRECTORIO DE DESTINO SI NO EXISTE ---
+if [ ! -d "$DIRECTORIO_DESTINO" ]; then
+    imprimir_info "Creando directorio de backups: $DIRECTORIO_DESTINO"
+    mkdir -p "$DIRECTORIO_DESTINO"
+    if [ $? -ne 0 ]; then  # $? contiene el codigo de salida del ultimo comando
+        imprimir_error "No se pudo crear el directorio de destino"
+        exit 1
+    fi
+fi
+
+# --- CALCULAR TAMANIO DEL DIRECTORIO ---
+TAMANIO=$(du -sh "$DIRECTORIO_ORIGEN" 2>/dev/null | cut -f1)
+imprimir_info "Tamanio a respaldar: $TAMANIO"
+
+# --- CREAR EL BACKUP CON TAR ---
+imprimir_info "Creando backup: $NOMBRE_BACKUP"
+echo "Origen: $DIRECTORIO_ORIGEN"
+echo "Destino: $DIRECTORIO_DESTINO/$NOMBRE_BACKUP"
+echo ""
+
+# tar = crear archivo comprimido
+# -c = create (crear)
+# -z = gzip (comprimir con gzip)
+# -f = file (especificar nombre del archivo)
+# -v = verbose (mostrar archivos)
+# --exclude = excluir patrones
+tar -czf "$DIRECTORIO_DESTINO/$NOMBRE_BACKUP" \
+    --exclude="*.tmp" \
+    --exclude="*.log" \
+    --exclude=".cache" \
+    "$DIRECTORIO_ORIGEN" 2>> "$ARCHIVO_LOG"
+
+# Verificar si el backup se creo correctamente
+if [ $? -eq 0 ]; then
+    TAMANIO_BACKUP=$(du -sh "$DIRECTORIO_DESTINO/$NOMBRE_BACKUP" | cut -f1)
+    imprimir_ok "Backup creado exitosamente: $NOMBRE_BACKUP ($TAMANIO_BACKUP)"
+    echo "[$(date)] BACKUP EXITOSO: $NOMBRE_BACKUP" >> "$ARCHIVO_LOG"
+else
+    imprimir_error "Fallo al crear el backup"
+    echo "[$(date)] FALLO EN BACKUP" >> "$ARCHIVO_LOG"
+    exit 1
+fi
+
+# --- ROTACION DE BACKUPS (eliminar los mas antiguos) ---
+imprimir_info "Verificando cantidad de backups (maximo: $MAX_BACKUPS)..."
+
+# Contar cuantos backups existen
+TOTAL_BACKUPS=$(ls -1 "$DIRECTORIO_DESTINO"/backup_*.tar.gz 2>/dev/null | wc -l)
+
+# Si hay mas del maximo, eliminar los mas antiguos
+if [ $TOTAL_BACKUPS -gt $MAX_BACKUPS ]; then
+    EXCESO=$((TOTAL_BACKUPS - MAX_BACKUPS))
+    imprimir_info "Eliminando $EXCESO backup(s) antiguo(s)..."
+
+    # ls -t = ordenar por fecha (mas nuevo primero)
+    # tail = tomar los ultimos (los mas viejos)
+    ls -t "$DIRECTORIO_DESTINO"/backup_*.tar.gz | tail -n $EXCESO | while read VIEJO; do
+        rm "$VIEJO"
+        imprimir_ok "Eliminado: $(basename $VIEJO)"
+    done
+fi
+
+# --- MOSTRAR RESUMEN FINAL ---
+echo ""
+echo "========================================"
+echo "           RESUMEN DEL BACKUP          "
+echo "========================================"
+echo "Origen:       $DIRECTORIO_ORIGEN"
+echo "Archivo:      $NOMBRE_BACKUP"
+echo "Destino:      $DIRECTORIO_DESTINO"
+echo "Tamanio:      $TAMANIO_BACKUP"
+echo "Total backups: $(ls -1 $DIRECTORIO_DESTINO/backup_*.tar.gz 2>/dev/null | wc -l)"
+echo "Log guardado: $ARCHIVO_LOG"
+echo "========================================"
+
+echo "[$(date)] FIN DEL BACKUP" >> "$ARCHIVO_LOG"
+exit 0  # Exito
+\end{lstlisting}
+
+\begin{tipbox}
+\textbf{Para ejecutar el script de backup:}
+\begin{verbatim}
+chmod +x backup_automatizado.sh
+./backup_automatizado.sh /home/usuario /mnt/backup
+\end{verbatim}
+\end{tipbox}
+
+\newpage
+
+% ============================================================
+% SECCIÓN IV: GUÍA DE DIAGNÓSTICO
+% ============================================================
+\section{Sección IV: Guía de Diagnóstico (Errores Comunes)}
+
+Esta sección documenta los errores más frecuentes en Linux, cómo identificarlos
+y cómo solucionarlos de forma efectiva.
+
+% --- Error 1 ---
+\subsection{Error 1: \texttt{Permission denied}}
+
+\textbf{¿Qué significa?} El usuario actual no tiene los permisos necesarios para
+leer, escribir o ejecutar el archivo o directorio en cuestión.
+
+\textbf{¿Cómo identificarlo?}
+
+\begin{lstlisting}[style=bash, caption=Ejemplo de Permission denied]
+# Al intentar ejecutar un script sin permiso de ejecucion:
+$ ./mi_script.sh
+bash: ./mi_script.sh: Permission denied
+
+# Al intentar leer un archivo protegido:
+$ cat /etc/shadow
+cat: /etc/shadow: Permission denied
+
+# Al intentar escribir en un directorio del sistema:
+$ touch /usr/bin/nuevo_archivo
+touch: cannot touch '/usr/bin/nuevo_archivo': Permission denied
+\end{lstlisting}
+
+\textbf{¿Cómo solucionarlo?}
+
+\begin{lstlisting}[style=bash, caption=Solución de Permission denied]
+# Solucion 1: Agregar permisos de ejecucion al script
+chmod +x mi_script.sh
+./mi_script.sh
+
+# Solucion 2: Usar sudo para ejecutar como superusuario
+sudo cat /etc/shadow
+sudo touch /usr/bin/nuevo_archivo
+
+# Solucion 3: Cambiar propietario del archivo si es necesario
+sudo chown $USER:$USER archivo_ajeno.txt
+
+# Verificar los permisos actuales de un archivo:
+ls -l archivo.sh
+# Salida: -rw-r--r-- 1 usuario grupo 512 ene 10 09:00 archivo.sh
+# (no tiene 'x' = no se puede ejecutar)
+\end{lstlisting}
+
+% --- Error 2 ---
+\subsection{Error 2: \texttt{Command not found}}
+
+\textbf{¿Qué significa?} El sistema no puede encontrar el comando que se intentó
+ejecutar. Puede deberse a que el programa no está instalado, hay un error tipográfico,
+o el directorio del programa no está en la variable \texttt{\$PATH}.
+
+\textbf{¿Cómo identificarlo?}
+
+\begin{lstlisting}[style=bash, caption=Ejemplo de Command not found]
+$ ifconfig
+bash: ifconfig: command not found
+
+$ phyton --version
+bash: phyton: command not found  # Noten el error tipografico
+
+$ ./mi_programa
+bash: ./mi_programa: No such file or directory
+\end{lstlisting}
+
+\textbf{¿Cómo solucionarlo?}
+
+\begin{lstlisting}[style=bash, caption=Solución de Command not found]
+# Solucion 1: Verificar si hay error tipografico
+python3 --version   # Correcto: python3, no 'phyton'
+
+# Solucion 2: Instalar el paquete que contiene el comando
+sudo apt-get install net-tools    # Para ifconfig en Debian/Ubuntu
+sudo yum install net-tools         # Para CentOS/RHEL
+
+# Solucion 3: Verificar y agregar al PATH si el comando existe
+# Buscar donde esta el ejecutable:
+which ifconfig
+# Si no aparece, buscarlo en el sistema:
+find / -name "ifconfig" 2>/dev/null
+
+# Agregar un directorio al PATH temporalmente:
+export PATH=$PATH:/usr/sbin
+
+# Agregar permanentemente (en ~/.bashrc):
+echo 'export PATH=$PATH:/usr/local/bin/mi_programa' >> ~/.bashrc
+source ~/.bashrc   # Recargar la configuracion
+\end{lstlisting}
+
+% --- Error 3 ---
+\subsection{Error 3: \texttt{No such file or directory}}
+
+\textbf{¿Qué significa?} El archivo o directorio especificado no existe en la
+ruta indicada. Puede ser un error de ruta relativa vs. absoluta, o el archivo
+realmente no existe.
+
+\textbf{¿Cómo identificarlo?}
+
+\begin{lstlisting}[style=bash, caption=Ejemplo de No such file or directory]
+$ cat /home/usuario/Documentos/informe.txt
+cat: /home/usuario/Documentos/informe.txt: No such file or directory
+
+$ cd /etc/apache2
+bash: cd: /etc/apache2: No such file or directory
+\end{lstlisting}
+
+\textbf{¿Cómo solucionarlo?}
+
+\begin{lstlisting}[style=bash, caption=Solución de No such file or directory]
+# Solucion 1: Verificar que el archivo existe
+ls -la /home/usuario/Documentos/
+# Si no aparece el archivo, no existe
+
+# Solucion 2: Buscar el archivo en el sistema
+find / -name "informe.txt" 2>/dev/null
+
+# Solucion 3: Verificar si estamos en el directorio correcto
+pwd  # Ver directorio actual
+ls   # Ver que hay en el directorio actual
+
+# Solucion 4: Diferencia entre ruta relativa y absoluta
+# Ruta relativa (depende de donde estas):
+cat Documentos/informe.txt   # Solo funciona si estas en /home/usuario
+
+# Ruta absoluta (funciona desde cualquier lugar):
+cat /home/usuario/Documentos/informe.txt
+
+# Solucion 5: Verificar si es diferencia de mayusculas/minusculas
+# Linux distingue entre 'Archivo.txt' y 'archivo.txt'
+ls -la | grep -i "informe"   # -i = insensible a mayusculas
+\end{lstlisting}
+
+% --- Error 4 ---
+\subsection{Error 4: \texttt{Directory not empty}}
+
+\textbf{¿Qué significa?} Se intentó eliminar un directorio que todavía contiene
+archivos o subdirectorios. El comando \texttt{rmdir} solo puede eliminar directorios vacíos.
+
+\textbf{¿Cómo identificarlo?}
+
+\begin{lstlisting}[style=bash, caption=Ejemplo de Directory not empty]
+$ rmdir /home/usuario/proyectos
+rmdir: failed to remove '/home/usuario/proyectos': Directory not empty
+\end{lstlisting}
+
+\textbf{¿Cómo solucionarlo?}
+
+\begin{lstlisting}[style=bash, caption=Solución de Directory not empty]
+# Solucion 1: Verificar que hay dentro del directorio antes de eliminar
+ls -la /home/usuario/proyectos/
+
+# Solucion 2: Eliminar el directorio con todo su contenido
+# -r = recursivo (elimina contenido), -v = mostrar que elimina
+rm -rv /home/usuario/proyectos/
+
+# ADVERTENCIA: Revisar bien antes de usar rm -rf
+# -f = force (no pide confirmacion)
+rm -rf /home/usuario/proyectos/   # SIN confirmacion, cuidado!
+
+# Solucion 3: Si quieres confirmar cada eliminacion:
+rm -ri /home/usuario/proyectos/   # -i = interactivo
+\end{lstlisting}
+
+% --- Error 5 ---
+\subsection{Error 5: \texttt{Too many open files}}
+
+\textbf{¿Qué significa?} El proceso ha superado el límite máximo de archivos que
+puede tener abiertos simultáneamente. Esto ocurre en aplicaciones con muchas
+conexiones de red o que procesan muchos archivos a la vez.
+
+\textbf{¿Cómo identificarlo?}
+
+\begin{lstlisting}[style=bash, caption=Ejemplo de Too many open files]
+# Puede aparecer en logs de aplicaciones:
+# [Error] accept: Too many open files
+
+# Ver el limite actual del sistema:
+ulimit -n
+# Salida tipica: 1024
+
+# Ver cuantos archivos tiene abiertos un proceso:
+ls /proc/$(pgrep nginx)/fd | wc -l
+\end{lstlisting}
+
+\textbf{¿Cómo solucionarlo?}
+
+\begin{lstlisting}[style=bash, caption=Solución de Too many open files]
+# Solucion 1: Aumentar el limite temporalmente para la sesion actual
+ulimit -n 65536
+
+# Solucion 2: Ver limites actuales (soft y hard)
+ulimit -Sn   # Limite suave (aplicable por usuario)
+ulimit -Hn   # Limite duro (maximo posible)
+
+# Solucion 3: Cambio permanente en /etc/security/limits.conf
+# Agregar estas lineas:
+# usuario soft nofile 65536
+# usuario hard nofile 65536
+sudo nano /etc/security/limits.conf
+
+# Solucion 4: Para servidores, configurar en /etc/sysctl.conf
+echo "fs.file-max = 500000" | sudo tee -a /etc/sysctl.conf
+sudo sysctl -p  # Aplicar cambios sin reiniciar
+\end{lstlisting}
+
+% --- Error adicional ---
+\subsection{Error 6: \texttt{Broken pipe}}
+
+\textbf{¿Qué significa?} Ocurre cuando un proceso intenta escribir a una tubería
+(\texttt{|}) pero el proceso receptor ya ha terminado. Es común cuando se usa
+\texttt{head} al final de una tubería larga.
+
+\begin{lstlisting}[style=bash, caption=Ejemplo y solución de Broken pipe]
+# Ejemplo donde puede aparecer:
+cat archivo_grande.txt | head -n 5
+# A veces aparece: "write error: Broken pipe" (inofensivo)
+
+# Solucion: Redirigir stderr o usar process substitution
+cat archivo_grande.txt 2>/dev/null | head -n 5
+
+# Verificar si es error real revisando el codigo de salida
+echo $?  # 0 = exito, cualquier otro numero = error
+\end{lstlisting}
+
+\newpage
+
+% ============================================================
+% SECCIÓN V: TUBERÍAS Y REDIRECCIONAMIENTOS
+% ============================================================
+\section{Sección V: Tuberías y Redireccionamientos}
+
+En Linux, todo es un flujo de datos. Cada proceso tiene tres canales de comunicación
+estándar que permiten conectar comandos entre sí y controlar hacia dónde van los datos.
+
+% ------------------------------------------
+\subsection{Standard Input, Output y Error}
+
+\begin{table}[h!]
+\centering
+\caption{Canales de E/S estándar en Linux}
+\begin{tabularx}{\textwidth}{|l|l|l|X|}
+\hline
+\textbf{Canal} & \textbf{Abreviatura} & \textbf{Descriptor} & \textbf{Descripción} \\
+\hline
+Standard Input & \texttt{stdin} & 0 & Entrada estándar. Por defecto es el teclado. Permite que los comandos reciban datos. \\
+\hline
+Standard Output & \texttt{stdout} & 1 & Salida estándar. Por defecto es la pantalla/terminal. Los resultados exitosos se muestran aquí. \\
+\hline
+Standard Error & \texttt{stderr} & 2 & Salida de errores. Por defecto también es la pantalla. Los mensajes de error se muestran aquí por separado. \\
+\hline
+\end{tabularx}
+\end{table}
+
+\begin{lstlisting}[style=bash, caption=Visualizando stdin stdout y stderr]
+# STDOUT: La salida normal de un comando va a stdout (descriptor 1)
+echo "Hola Mundo"           # Va a stdout (pantalla)
+ls /etc/                    # Va a stdout (pantalla)
+
+# STDERR: Los errores van a stderr (descriptor 2)
+ls /directorio_inexistente  # El error va a stderr (tambien pantalla)
+
+# STDIN: La entrada puede venir del teclado o de un archivo/pipe
+read -p "Escribe algo: " TEXTO  # Lee de stdin (teclado)
+sort < lista.txt                # sort lee de stdin (un archivo)
+\end{lstlisting}
+
+% ------------------------------------------
+\subsection{Operadores de Redirección}
+
+\begin{table}[h!]
+\centering
+\caption{Operadores de redirección en Bash}
+\begin{tabularx}{\textwidth}{|l|X|l|}
+\hline
+\textbf{Operador} & \textbf{Descripción} & \textbf{Ejemplo} \\
+\hline
+\texttt{>} & Redirige stdout a un archivo (sobrescribe) & \texttt{ls > salida.txt} \\
+\hline
+\texttt{>{}>} & Redirige stdout a un archivo (añade al final) & \texttt{echo "texto" >> log.txt} \\
+\hline
+\texttt{2>} & Redirige stderr a un archivo & \texttt{cmd 2> errores.log} \\
+\hline
+\texttt{2>\&1} & Redirige stderr al mismo lugar que stdout & \texttt{cmd > todo.log 2>\&1} \\
+\hline
+\texttt{<} & Redirige un archivo como stdin & \texttt{sort < datos.txt} \\
+\hline
+\texttt{|} & Tubería: stdout de uno a stdin del siguiente & \texttt{ls | grep .txt} \\
+\hline
+\end{tabularx}
+\end{table}
+
+\begin{lstlisting}[style=bash, caption=Operadores de redirección con ejemplos]
+# --- OPERADOR > : Sobrescribir ---
+# Guarda la lista de archivos en un archivo (BORRA el contenido anterior)
+ls -la > lista_archivos.txt
+
+# Sobrescribir con contenido nuevo
+echo "Nueva configuracion" > config.txt
+
+# --- OPERADOR >> : Anadir al final ---
+# Agrega informacion al final del archivo sin borrar lo anterior
+echo "[$(date)] Sistema iniciado" >> /var/log/mi_app.log
+echo "Linea 1" >> notas.txt
+echo "Linea 2" >> notas.txt  # Se agrega, no se borra linea 1
+
+# --- OPERADOR 2> : Redirigir errores ---
+# Guardar solo los errores en un archivo
+find / -name "*.pdf" 2> errores_busqueda.log
+
+# --- OPERADOR 2>&1 : Combinar stdout y stderr ---
+# Guardar tanto la salida normal como los errores en un archivo
+ls /etc /directorio_falso > todo.log 2>&1
+
+# --- OPERADOR < : Redirigir como entrada ---
+# Ordenar un archivo sin usar cat
+sort < nombres_desordenados.txt
+
+# Contar lineas de un archivo
+wc -l < documento.txt
+
+# --- DESCARTAR salida (enviar a /dev/null) ---
+# /dev/null es el "agujero negro" de Linux, descarta todo
+comando_ruidoso > /dev/null 2>&1   # Silenciar completamente
+find / -name "*.conf" 2>/dev/null  # Solo ver resultados, no errores
+\end{lstlisting}
+
+% ------------------------------------------
+\subsection{Tuberías (Pipes)}
+
+La tubería (\texttt{|}) conecta la salida de un comando con la entrada del siguiente,
+creando cadenas de procesamiento de datos muy potentes.
+
+\begin{lstlisting}[style=bash, caption=Concepto de tuberías]
+# Una tuberia encadena comandos: la salida del primero es la entrada del segundo
+# Formato: comando1 | comando2 | comando3
+
+# Ejemplo simple de como funciona:
+# 1. ls genera una lista de archivos (stdout)
+# 2. | pasa esa lista como entrada (stdin) a grep
+# 3. grep filtra y muestra solo las lineas que contienen ".txt"
+ls | grep ".txt"
+\end{lstlisting}
+
+% ------------------------------------------
+\subsection{Ejemplos Obligatorios}
+
+\subsubsection{Ejemplo 1: Filtro combinado con \texttt{ls} y \texttt{grep}}
+
+\begin{lstlisting}[style=bash, caption=Filtro combinado ls con grep]
+# === EJEMPLO OBLIGATORIO 1 ===
+# Buscar un archivo especifico usando ls combinado con grep
+
+# Buscar archivos que contengan "config" en su nombre dentro de /etc
+ls /etc | grep "config"
+
+# Version mas detallada: listar con detalles y filtrar
+ls -la /etc | grep "nginx"
+
+# Buscar archivos .sh en el directorio actual
+ls -l | grep "\.sh$"
+# El $ significa "al final de la linea", .sh$ = termina en .sh
+
+# Buscar archivos recientes (creados hoy) en el directorio de logs
+ls -lt /var/log | grep "$(date +%b' '%e)"
+
+# Combinacion avanzada: buscar archivos de configuracion ignorando mayusculas
+ls /etc/ | grep -i "apache"
+\end{lstlisting}
+
+\subsubsection{Ejemplo 2: Conteo y ordenamiento con \texttt{cat}, \texttt{sort} y \texttt{wc}}
+
+\begin{lstlisting}[style=bash, caption=Conteo y ordenamiento de líneas únicas]
+# === EJEMPLO OBLIGATORIO 2 ===
+# Encadenar cat, sort y wc -l para procesar y contar lineas unicas
+
+# Primero, crear un archivo de ejemplo con datos repetidos
+cat > frutas.txt << EOF
+manzana
+naranja
+manzana
+platano
+naranja
+uva
+platano
+manzana
+kiwi
+EOF
+
+# Ahora la cadena completa:
+# 1. cat: lee el archivo y lo envia a stdout
+# 2. sort -u: ordena las lineas Y elimina duplicadas (unique)
+# 3. wc -l: cuenta cuantas lineas quedan
+
+cat frutas.txt | sort -u | wc -l
+# Salida esperada: 5 (manzana, naranja, platano, uva, kiwi = 5 unicas)
+
+# Version paso a paso para entender:
+echo "=== Contenido original ==="
+cat frutas.txt
+
+echo "=== Despues de sort -u (ordenadas y sin duplicados) ==="
+cat frutas.txt | sort -u
+
+echo "=== Numero de frutas unicas ==="
+cat frutas.txt | sort -u | wc -l
+
+# Aplicacion real: contar IPs unicas en un log de acceso web
+cat /var/log/nginx/access.log | awk '{print $1}' | sort -u | wc -l
+\end{lstlisting}
+
+\subsubsection{Ejemplo 3: Registro de errores con redirección a \texttt{errores.log}}
+
+\begin{lstlisting}[style=bash, caption=Registro de errores en archivo de log]
+# === EJEMPLO OBLIGATORIO 3 ===
+# Intentar listar un directorio inexistente y guardar el error en errores.log
+
+# Intento de listar un directorio que no existe
+# El mensaje de error (stderr) se guarda en errores.log
+ls /directorio_que_no_existe 2> errores.log
+
+# Ver que quedo guardado en el archivo de errores
+cat errores.log
+# Salida: ls: cannot access '/directorio_que_no_existe': No such file or directory
+
+# Version mas elaborada: registrar errores con timestamp
+ls /directorio_inexistente 2>> errores.log
+echo "[$(date)] --- Fin del intento ---" >> errores.log
+
+# Ejemplo en un script de mantenimiento: procesar multiples directorios
+for DIR in /var/log /tmp /directorio_falso /etc; do
+    ls "$DIR" > /dev/null 2>> errores.log
+    if [ $? -ne 0 ]; then
+        echo "[$(date)] No se pudo acceder a: $DIR" >> errores.log
+    fi
+done
+
+# Ver el contenido final del log de errores
+echo "=== Contenido de errores.log ==="
+cat errores.log
+
+# Limpiar el archivo de errores cuando ya no se necesita
+# > errores.log  (sobrescribir con nada = vaciar)
+> errores.log
+\end{lstlisting}
+
+\subsubsection{Ejemplos adicionales de tuberías complejas}
+
+\begin{lstlisting}[style=bash, caption=Tuberías avanzadas y combinaciones útiles]
+# Ver los 10 procesos que mas CPU consumen
+ps aux | sort -k3 -rn | head -n 10
+
+# Ver las 5 IPs que mas aparecen en el log de Apache
+cat /var/log/apache2/access.log | awk '{print $1}' | \
+    sort | uniq -c | sort -rn | head -n 5
+
+# Ver el espacio usado por cada directorio en /home, ordenado
+du -sh /home/*/ 2>/dev/null | sort -rh
+
+# Buscar todos los usuarios del sistema y contarlos
+cat /etc/passwd | cut -d: -f1 | sort | wc -l
+
+# Encontrar archivos grandes y mostrar los 10 mayores
+find / -type f -size +10M 2>/dev/null | \
+    xargs du -sh 2>/dev/null | sort -rh | head -n 10
+
+# Contar errores en un log de sistema
+grep -i "error" /var/log/syslog | wc -l
+\end{lstlisting}
+
+\newpage
+
+% ============================================================
+% ANEXO DE TRANSPARENCIA IA
+% ============================================================
+\section*{Anexo de Transparencia IA}
+\addcontentsline{toc}{section}{Anexo de Transparencia IA}
+
+De acuerdo con los requisitos académicos de la asignatura, se declara a continuación
+el uso de herramientas de inteligencia artificial en la elaboración de este documento.
+
+\begin{longtable}{|p{2.5cm}|p{7cm}|p{4.5cm}|}
+\hline
+\textbf{IA Utilizada} & \textbf{Prompt exacto enviado} & \textbf{Parte generada/corregida} \\
+\hline
+\endhead
+
+Claude (Anthropic) ---
+Sonnet 4.6 &
+Actúa como experto en Linux, administración de sistemas y redacción técnica en LaTeX. Necesito que desarrolles un manual técnico completo titulado ''Guía Maestra de Administración y Scripting en Linux'' [...] Genera primero el contenido en texto normal. Después genera el archivo completo en LaTeX listo para compilar. El resultado debe ser profesional, técnico y digno de una evaluación excelente. ''Incluye comentarios en el código para demostrar comprensión.'' &
+Generación completa del documento en \LaTeX{}: estructura, secciones, tablas, bloques de código con comentarios, script de backup, guía de errores y sección de tuberías. \\
+\hline
+
+Claude (Anthropic) ---
+Sonnet 4.6 &
+Sección I: Comandos Básicos --- Para cada comando incluir descripción breve, mínimo 2 ejemplos prácticos funcionales. Comandos obligatorios: ls, cd, mkdir, pwd, cp, mv, rm, touch, cat, man, help. &
+Sección I completa: descripciones, tablas de comandos y bloques de código con ejemplos comentados. \\
+\hline
+
+Claude (Anthropic) ---
+Sonnet 4.6 &
+Sección II — Comandos Avanzados: Permisos: chmod, chown. Filtros: grep, find, head, tail, sort, wc. Procesos: top, ps, kill. Cada uno con descripción y mínimo 2 ejemplos funcionales. &
+Sección II completa: tablas resumen, ejemplos funcionales con comentarios explicativos para todos los comandos avanzados. \\
+\hline
+
+Claude (Anthropic) ---
+Sonnet 4.6 &
+Sección III — Shell Scripting: Explicar shebang, variables, argumentos, if-else, for, while. Crear un script funcional completo (backup automático) con explicación paso a paso. &
+Sección III completa: explicaciones de conceptos Bash, scripts de ejemplo y script completo de backup automatizado con comentarios detallados. \\
+\hline
+
+Claude (Anthropic) ---
+Sonnet 4.6 &
+Sección IV — Guía de Diagnóstico: Explicar mínimo 5 errores comunes con qué significa, cómo identificarlo y cómo solucionarlo. &
+Sección IV completa: 6 errores documentados con identificación y soluciones paso a paso. \\
+\hline
+
+Claude (Anthropic) ---
+Sonnet 4.6 &
+Sección V — Tuberías y Redireccionamientos: stdin, stdout, stderr, operadores pipe, redireccionamientos. Ejemplos obligatorios: ls con grep, cat sort wc, errores.log. &
+Sección V completa: tablas de operadores, explicaciones conceptuales y los tres ejemplos obligatorios más ejemplos avanzados adicionales. \\
+\hline
+
+\caption{Tabla de Transparencia sobre el uso de Inteligencia Artificial}
+\end{longtable}
+
+\vspace{0.5cm}
+
+\begin{warningbox}
+\textbf{Declaración de transparencia:} Este documento fue elaborado íntegramente
+con asistencia de Claude (Anthropic) como herramienta de generación de contenido
+técnico y código \LaTeX{}, siguiendo las instrucciones detalladas del estudiante.
+El uso de IA está permitido por las pautas de la asignatura según lo indicado
+en el documento de la tarea (sección 3.4). Los conceptos técnicos presentados
+son correctos y verificables en sistemas Linux reales.
+\end{warningbox}
+
+% ============================================================
+% CONCLUSIONES
+% ============================================================
+\section*{Conclusiones}
+\addcontentsline{toc}{section}{Conclusiones}
+
+Este manual ha cubierto los aspectos fundamentales de la administración de sistemas
+Linux, desde comandos básicos de navegación hasta técnicas avanzadas de scripting y
+automatización. Los conceptos más importantes a recordar son:
+
+Los comandos de navegación y manipulación de archivos (\texttt{ls}, \texttt{cd},
+\texttt{mkdir}, \texttt{cp}, \texttt{mv}, \texttt{rm}) son la base de toda interacción
+con el sistema. La gestión de permisos (\texttt{chmod}, \texttt{chown}) es crítica
+para la seguridad del sistema.
+
+Los filtros (\texttt{grep}, \texttt{find}, \texttt{sort}, \texttt{wc}) combinados
+con tuberías (\texttt{|}) y redireccionamientos (\texttt{>}, \texttt{>>}, \texttt{2>})
+permiten construir flujos de procesamiento de datos muy potentes con comandos simples.
+
+El Shell Scripting multiplica la productividad al automatizar tareas repetitivas.
+Dominar variables, condicionales y bucles en Bash es una habilidad esencial para
+cualquier administrador de sistemas.
+
+Por último, conocer los errores más comunes y sus soluciones reduce significativamente
+el tiempo de diagnóstico y resolución de problemas en entornos de producción.
+
+\end{document}
+\end{antml:parameter>
